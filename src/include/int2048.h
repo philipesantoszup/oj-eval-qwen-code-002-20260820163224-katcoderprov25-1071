@@ -81,6 +81,25 @@ public:
   friend bool operator>(const int2048 &, const int2048 &);
   friend bool operator<=(const int2048 &, const int2048 &);
   friend bool operator>=(const int2048 &, const int2048 &);
+
+private:
+  static const int BASE = 1000000000;
+  static const int BASE_DIGITS = 9;
+  bool sign;
+  std::vector<int> digits;  // little-endian, each element in [0, BASE)
+
+  void trim();
+  void negate();
+  int compareAbs(const int2048 &) const;  // -1, 0, 1
+  void multiplyByInt(int v);  // v in [0, BASE)
+  int divideByInt(int v);     // v in [1, BASE), returns remainder
+
+  // For Karatsuba multiplication
+  static void karatsuba(const std::vector<int>& a, const std::vector<int>& b, std::vector<int>& result);
+  static void multiplyHigh(const std::vector<int>& a, const std::vector<int>& b, std::vector<int>& result);
+
+  // For division
+  static void divmod(const int2048& a, const int2048& b, int2048& q, int2048& r);
 };
 } // namespace sjtu
 
